@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aidge-backend-torch-full"
+version = "0.1.0"
+description = "Execute feed-forward Aidge graphs with a Torch scheduler"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "EPL-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "aidge-core>=0.11.1",
+    "torch>=2.4",
+    "aidge-backend-torch-ops @ git+https://github.com/fsperotto/aidge-backend-torch-ops.git@5fda986fc612786ff1f08d1fff0306f9c7496bfb",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "aidge-backend-cpu>=0.11.1"]
+
+[project.urls]
+Repository = "https://github.com/fsperotto/aidge-backend-torch-full"
+
+[tool.setuptools.packages.find]
+include = ["aidge_backend_torch_full*"]
